@@ -8,6 +8,8 @@
 [![license](https://img.shields.io/npm/l/claudius-chat-widget.svg)](LICENSE)
 [![Patreon](https://img.shields.io/badge/Patreon-Support-orange?logo=patreon)](https://www.patreon.com/PaulMakesThings?utm_source=github)
 
+Claude writes this code. What goes wrong, and how it gets caught, is on my [Patreon](https://www.patreon.com/PaulMakesThings?utm_source=github), free to read.
+
 An open-source, embeddable AI chat widget powered by Claude. Drop it into any
 website with a single script tag, or install it as a React component.
 
