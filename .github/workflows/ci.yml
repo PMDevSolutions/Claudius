@@ -45,8 +45,11 @@ jobs:
       - name: API docs coverage (TSDoc)
         run: pnpm docs:api:check
 
-      - name: Test (Vitest)
-        run: pnpm test
+      # test:coverage runs the same tests as `pnpm test` and also enforces the
+      # coverage thresholds in vite.config.ts (80% each). A plain `vitest run`
+      # never reads them, so the thresholds could drop unnoticed.
+      - name: Test with coverage thresholds (Vitest)
+        run: pnpm test:coverage
 
       - name: Build
         run: pnpm build
@@ -133,6 +136,30 @@ jobs:
 
       - name: Test (Vitest)
         run: pnpm test
+
+  # The CLI and RAG-ingest tests in scripts/lib/__tests__ run from the root
+  # package (`pnpm test:scripts`). No other job installs the root package.
+  scripts:
+    name: Validate Scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test (Vitest)
+        run: pnpm test:scripts
 
   create-claudius:
     name: Validate create-claudius

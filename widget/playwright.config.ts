@@ -8,6 +8,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
+  // In CI a test that only passes on a retry still fails the run. The retries
+  // stay: they record a trace (see `trace` below) and show whether the failure
+  // repeats. Without this a flaky test turns the run green and nobody looks.
+  failOnFlakyTests: !!process.env.CI,
   workers: process.env.CI ? 1 : undefined,
   reporter: process.env.CI ? "github" : "list",
 
