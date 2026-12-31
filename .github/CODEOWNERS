@@ -1,0 +1,27 @@
+# Owners of the test gate: the CI workflows and the configs that decide which
+# tests and checks run. With "Require review from Code Owners" on for main, a
+# pull request from anyone else that changes one of these needs the owner's
+# review, so one pull request cannot weaken a test and the gate that runs it
+# (issue #175). Application code and the test files themselves are not listed.
+
+# CI workflows and this file
+/.github/ @PAMulligan
+
+# The package scripts CI calls
+/package.json @PAMulligan
+/widget/package.json @PAMulligan
+/worker/package.json @PAMulligan
+/create-claudius/package.json @PAMulligan
+/.husky/ @PAMulligan
+
+# Test, coverage, lint, typecheck and bundle-size configs
+/widget/vite.config.ts @PAMulligan
+/widget/playwright.config.ts @PAMulligan
+/widget/src/test-setup.ts @PAMulligan
+/widget/eslint.config.js @PAMulligan
+/widget/tsconfig.json @PAMulligan
+/widget/.size-limit.json @PAMulligan
+/worker/tsconfig.json @PAMulligan
+/create-claudius/vitest.config.ts @PAMulligan
+/create-claudius/tsconfig.json @PAMulligan
+/scripts/vitest.config.ts @PAMulligan
